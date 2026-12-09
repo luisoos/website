@@ -26,7 +26,7 @@ const blogMatches = await findBlogForRepos(repositories);
                     href={'https://github.com/' + fullName}
                     target='_blank'
                     rel='noreferrer'
-                    class='repo w-full flex flex-row'>
+                    class='repo w-full flex flex-col'>
                     {blogMatch && positionOfBlogMatch == 'top' && (
                         <div class='z-10 px-2 pb-2 pt-1 rounded-t-lg translate-y-1 border-t border-l border-r border-neutral-200 dark:border-neutral-800'>
                             <a
@@ -50,9 +50,9 @@ const blogMatches = await findBlogForRepos(repositories);
                             </a>
                         </div>
                     )}
-                    <div class='z-20 border border-neutral-200 dark:border-neutral-800 shadow-inner repo-inner w-full flex flex-col h-40 md:h-40 sm:h-36 p-4 bg-white/10 rounded-md cursor-pointer'>
+                    <div class='z-20 border border-neutral-200 dark:border-neutral-800 shadow-inner repo-inner w-full flex flex-col min-h-40 sm:min-h-36 p-4 bg-white/10 rounded-md cursor-pointer'>
                         <p class='repo-name mb-1'>{fullName}</p>
-                        <p class='text-sm font-medium opacity-80'>
+                        <p class='text-sm font-medium opacity-80 line-clamp-3'>
                             {repository.description}
                         </p>
                         <div class='repo-details flex flex-row gap-4 text-sm mt-auto'>

@@ -29,6 +29,19 @@ const latestBlogPosts: { title: string; url: string; date: Date }[] = blogPosts
 // Fetch GitHub user data and pinned repositories
 const githubUserName = 'luisoos';
 const { user: githubUser, pinned_repos: repositories } = await getPinnedRepos(githubUserName);
+const repositoriesFixed = await Promise.all(
+    repositories.map(async (repo) => {
+        const res = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.repo}`, {
+            headers: {
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+            },
+        });
+        if (!res.ok) return repo;
+        const data = await res.json();
+        return { ...repo, description: data.description ?? repo.description };
+    }),
+);
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -124,7 +137,7 @@ const { user: githubUser, pinned_repos: repositories } = await getPinnedRepos(gi
             </h2>
             <div
                 class='repositories w-full grid grid-cols-1 sm:grid-cols-2 grid-rows-2 md:grid-rows-1 mb-12 gap-4'>
-                <Repositories repositories={repositories.map((apiRepo) => ({
+                <Repositories repositories={repositoriesFixed.map((apiRepo) => ({
                     ...apiRepo,
                     author: apiRepo.owner,
                     name:   apiRepo.repo,
