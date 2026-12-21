@@ -1,14 +1,43 @@
 
 import React from 'react';
+import type { IconType } from 'react-icons';
 import HoverCard from './ui/hover-card';
 
-type ConceptIcon = 'rag' | 'agents' | 'embeddings' | 'llm';
+// Brand icons: Simple Icons
+import {
+    SiTypescript,
+    SiReact,
+    SiNextdotjs,
+    SiAstro,
+    SiTailwindcss,
+    SiShadcnui,
+    SiNodedotjs,
+    SiPostgresql,
+    SiPrisma,
+    SiNeon,
+    SiSupabase,
+    SiMongodb,
+    SiR,
+    SiDocker,
+    SiVercel,
+    SiRailway,
+    SiGit,
+    SiGooglegemini,
+} from 'react-icons/si';
+
+// Concept icons: Lucide
+import {
+    LuBookOpen,
+    LuBot,
+    LuNetwork,
+    LuBrainCircuit,
+    LuDatabase,
+} from 'react-icons/lu';
 
 type Technology = {
     name: string;
+    icon: IconType;
     description: string;
-    slug?: string;
-    concept?: ConceptIcon;
 };
 
 type TechGroup = {
@@ -22,39 +51,33 @@ const techGroups: TechGroup[] = [
         technologies: [
             {
                 name: 'RAG',
-                concept: 'rag',
+                icon: LuBookOpen,
                 description:
-                    'Retrieval-Augmented Generation: connecting LLMs to external knowledge sources through retrieval pipelines and contextual grounding.',
+                    'Retrieval-Augmented Generation, combining document retrieval, semantic search and LLMs to produce context-aware, source-grounded answers.',
             },
             {
                 name: 'AI Agents',
-                concept: 'agents',
+                icon: LuBot,
                 description:
-                    'Agentic workflows, tool calling, structured interactions and connecting LLMs to application functionality.',
+                    'Agentic workflows, tool calling, structured outputs and connecting LLMs with external tools and application functionality.',
             },
             {
                 name: 'Embeddings & Vector Search',
-                concept: 'embeddings',
+                icon: LuNetwork,
                 description:
                     'Embedding models, vector representations, semantic similarity and retrieval pipelines.',
             },
             {
                 name: 'LLM APIs',
-                concept: 'llm',
+                icon: LuBrainCircuit,
                 description:
-                    'LLM integration, structured outputs, tool calling, prompt engineering and provider-independent API architectures.',
-            },
-            {
-                name: 'OpenAI',
-                slug: 'openai',
-                description:
-                    'Integrating language models and embedding capabilities through API-based workflows.',
+                    'Integrating OpenAI and Google Gemini models, structured generation, tool calling and provider-independent AI architectures.',
             },
             {
                 name: 'Google Gemini',
-                slug: 'googlegemini',
+                icon: SiGooglegemini,
                 description:
-                    'Working with Gemini models for reasoning, structured generation and AI-powered applications.',
+                    'Google Gemini models for reasoning, structured generation and AI-powered application workflows.',
             },
         ],
     },
@@ -63,37 +86,37 @@ const techGroups: TechGroup[] = [
         technologies: [
             {
                 name: 'TypeScript',
-                slug: 'typescript',
+                icon: SiTypescript,
                 description:
                     'Type-safe application development across frontend and backend.',
             },
             {
                 name: 'React',
-                slug: 'react',
+                icon: SiReact,
                 description:
                     'Component-based UI development and interactive user experiences.',
             },
             {
                 name: 'Next.js',
-                slug: 'nextdotjs',
+                icon: SiNextdotjs,
                 description:
                     'Full-stack React applications, server-side rendering and modern web architecture.',
             },
             {
                 name: 'Astro',
-                slug: 'astro',
+                icon: SiAstro,
                 description:
                     'Content-focused websites and performant frontend experiences.',
             },
             {
                 name: 'Tailwind CSS',
-                slug: 'tailwindcss',
+                icon: SiTailwindcss,
                 description:
                     'Utility-first styling, responsive layouts and consistent design systems.',
             },
             {
                 name: 'shadcn/ui',
-                slug: 'shadcnui',
+                icon: SiShadcnui,
                 description:
                     'Customizable UI components for polished, consistent and accessible application interfaces.',
             },
@@ -104,43 +127,43 @@ const techGroups: TechGroup[] = [
         technologies: [
             {
                 name: 'Node.js',
-                slug: 'nodedotjs',
+                icon: SiNodedotjs,
                 description:
                     'Server-side JavaScript, backend services and API development.',
             },
             {
                 name: 'PostgreSQL',
-                slug: 'postgresql',
+                icon: SiPostgresql,
                 description:
                     'Relational database design, SQL, data modeling and persistence.',
             },
             {
                 name: 'Prisma',
-                slug: 'prisma',
+                icon: SiPrisma,
                 description:
                     'Type-safe database access, schema modeling and migrations.',
             },
             {
                 name: 'Neon',
-                slug: 'neon',
+                icon: SiNeon,
                 description:
-                    'Serverless PostgreSQL infrastructure for modern applications.',
+                    'Serverless PostgreSQL infrastructure for modern full-stack applications.',
             },
             {
                 name: 'pgvector',
-                slug: 'postgresql',
+                icon: LuDatabase,
                 description:
-                    'Vector storage and similarity search within PostgreSQL, particularly useful for semantic retrieval and RAG.',
+                    'PostgreSQL extension for storing embeddings and performing vector similarity search.',
             },
             {
                 name: 'Supabase',
-                slug: 'supabase',
+                icon: SiSupabase,
                 description:
                     'PostgreSQL-based backend infrastructure, authentication and application data management.',
             },
             {
                 name: 'MongoDB',
-                slug: 'mongodb',
+                icon: SiMongodb,
                 description:
                     'Document-oriented databases and flexible data modeling.',
             },
@@ -151,31 +174,31 @@ const techGroups: TechGroup[] = [
         technologies: [
             {
                 name: 'R',
-                slug: 'r',
+                icon: SiR,
                 description:
-                    'Statistical computing, quantitative analysis and research-oriented data analysis.',
+                    'Statistical computing, quantitative methods and research-oriented data analysis.',
             },
             {
                 name: 'Docker',
-                slug: 'docker',
+                icon: SiDocker,
                 description:
                     'Containerization and reproducible development environments.',
             },
             {
                 name: 'Vercel',
-                slug: 'vercel',
+                icon: SiVercel,
                 description:
                     'Deployment and hosting of modern frontend and full-stack applications.',
             },
             {
                 name: 'Railway',
-                slug: 'railway',
+                icon: SiRailway,
                 description:
                     'Application and backend infrastructure deployment.',
             },
             {
                 name: 'Git',
-                slug: 'git',
+                icon: SiGit,
                 description:
                     'Version control, branching and collaborative development workflows.',
             },
@@ -183,108 +206,26 @@ const techGroups: TechGroup[] = [
     },
 ];
 
-// Custom SVG symbols for concepts without an official brand logo
-function ConceptIcon({ type }: { type: ConceptIcon }) {
-    return (
-        <svg
-            xmlns='http://www.w3.org/2000/svg'
-            width='22'
-            height='22'
-            viewBox='0 0 24 24'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='1.7'
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            aria-hidden='true'
-        >
-            {type === 'rag' && (
-                <>
-                    <path d='M5 3.5h9l5 5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z' />
-                    <path d='M14 3.5V9h5' />
-                    <path d='M8 13h8M8 17h6' />
-                    <path d='m17 14 2 2 2-2' />
-                </>
-            )}
-
-            {type === 'agents' && (
-                <>
-                    <rect x='6' y='7' width='12' height='11' rx='3' />
-                    <path d='M9 12h.01M15 12h.01' />
-                    <path d='M10 15h4M12 4v3' />
-                    <path d='M3 10v5M21 10v5M9 21h6' />
-                    <path d='M3 12h3M18 12h3M12 18v3' />
-                </>
-            )}
-
-            {type === 'embeddings' && (
-                <>
-                    <path d='M3 19 9 5l6 9 6-7' />
-                    <path d='M3 19h18' />
-                    <circle cx='3' cy='19' r='1.5' />
-                    <circle cx='9' cy='5' r='1.5' />
-                    <circle cx='15' cy='14' r='1.5' />
-                    <circle cx='21' cy='7' r='1.5' />
-                </>
-            )}
-
-            {type === 'llm' && (
-                <>
-                    <path d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.6a2.5 2.5 0 0 1-1-1.9Z' />
-                    <path d='m10 8 2-2 2 2M12 6v6M9 12h6' />
-                </>
-            )}
-        </svg>
-    );
-}
-
-// Logo component with graceful fallback
-function TechLogo({ tech }: { tech: Technology }) {
-    const [failed, setFailed] = React.useState(false);
-
-    if (tech.concept) {
-        return (
-            <span className='flex h-6 w-6 shrink-0 items-center justify-center'>
-                <ConceptIcon type={tech.concept} />
-            </span>
-        );
-    }
-
-    if (failed || !tech.slug) {
-        return (
-            <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/15 text-xs font-semibold opacity-70'>
-                {tech.name.slice(0, 2).toUpperCase()}
-            </span>
-        );
-    }
-
-    return (
-        <img
-            src={`https://cdn.simpleicons.org/${tech.slug}/64748B`}
-            alt=''
-            aria-hidden='true'
-            loading='lazy'
-            decoding='async'
-            onError={() => setFailed(true)}
-            className='h-6 w-6 shrink-0 object-contain opacity-90 dark:brightness-0 dark:invert'
-        />
-    );
-}
-
 function TechItem({ tech }: { tech: Technology }) {
+    const Icon = tech.icon;
+
     return (
         <HoverCard
-            className='mx-0'
+            className='w-full'
             trigger={
-                <div className='inline-flex items-center gap-2 min-h-8 cursor-default'>
-                    <TechLogo tech={tech} />
-                    <span className='text-sm font-semibold'>
+                <div className='group flex min-w-0 items-center gap-2.5 rounded-lg py-2 transition-opacity hover:opacity-65 cursor-default'>
+                    <Icon
+                        size={21}
+                        className='shrink-0 text-current'
+                        aria-hidden='true'
+                    />
+                    <span className='font-sans text-sm font-medium text-current truncate'>
                         {tech.name}
                     </span>
                 </div>
             }
             content={
-                <p className='max-w-64 text-sm leading-relaxed opacity-80'>
+                <p className='max-w-64 font-sans text-sm leading-relaxed'>
                     {tech.description}
                 </p>
             }
@@ -294,14 +235,16 @@ function TechItem({ tech }: { tech: Technology }) {
 
 export default function TechStack() {
     return (
-        <div className='space-y-6'>
+        <div className='space-y-7 w-full'>
             {techGroups.map((group) => (
-                <section key={group.title}>
-                    <h3 className='text-xs font-semibold uppercase tracking-wider opacity-45 mb-3'>
+                <section key={group.title} className='w-full'>
+                    {/* Use a paragraph instead of a heading to avoid
+                        global serif heading styles. */}
+                    <p className='mb-3 font-sans text-sm font-semibold normal-case tracking-normal text-current'>
                         {group.title}
-                    </h3>
+                    </p>
 
-                    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-3'>
+                    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-5 gap-y-1'>
                         {group.technologies.map((tech) => (
                             <TechItem
                                 key={tech.name}
