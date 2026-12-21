@@ -238,8 +238,6 @@ export default function TechStack() {
         <div className='space-y-7 w-full'>
             {techGroups.map((group) => (
                 <section key={group.title} className='w-full'>
-                    {/* Use a paragraph instead of a heading to avoid
-                        global serif heading styles. */}
                     <p className='mb-3 font-sans text-sm font-semibold normal-case tracking-normal text-current'>
                         {group.title}
                     </p>
