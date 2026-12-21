@@ -22,7 +22,6 @@ import {
     SiVercel,
     SiRailway,
     SiGit,
-    SiGooglegemini,
 } from 'react-icons/si';
 
 // Concept icons: Lucide
@@ -71,13 +70,7 @@ const techGroups: TechGroup[] = [
                 name: 'LLM APIs',
                 icon: LuBrainCircuit,
                 description:
-                    'Integrating OpenAI and Google Gemini models, structured generation, tool calling and provider-independent AI architectures.',
-            },
-            {
-                name: 'Google Gemini',
-                icon: SiGooglegemini,
-                description:
-                    'Google Gemini models for reasoning, structured generation and AI-powered application workflows.',
+                    'Integrating Azure OpenAI and Google Gemini models, structured generation, tool calling and provider-independent AI architectures.',
             },
         ],
     },
