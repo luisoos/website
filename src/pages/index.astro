@@ -1,3 +1,4 @@
+
 ---
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
@@ -8,12 +9,13 @@ import FormattedDate from '../components/FormattedDate.astro';
 import { getCollection } from 'astro:content';
 import { ReactIcon } from '../components/ui/icon';
 import TechStack from '../components/tech-stack';
-import { getPinnedRepos, type PinnedRepo, type GithubUser } from 'github-pinned-repo-sdk';
+import { getPinnedRepos } from 'github-pinned-repo-sdk';
 import Navbar from '../components/Navbar';
 
 // Fetch latest 3 blog posts
 const blogPosts = await getCollection('blog');
-const latestBlogPosts: { title: string; url: string; date: Date }[] = blogPosts
+
+const latestBlogPosts = blogPosts
     .sort(
         (a, b) =>
             new Date(b.data.pubDate).getTime() -
@@ -26,20 +28,74 @@ const latestBlogPosts: { title: string; url: string; date: Date }[] = blogPosts
         date: post.data.pubDate,
     }));
 
+// Selected areas of work
+// Private and non-public projects are deliberately described at a high level.
+const selectedWork = [
+    {
+        title: 'Legal AI & Retrieval-Augmented Generation',
+        category: 'Applied AI & Full-stack Engineering',
+        description:
+            'Building AI-powered applications in the legal domain, combining RAG, semantic search and vector databases to retrieve relevant legal information and produce source-grounded answers. Particular attention goes to reliable retrieval, transparent sources and presenting complex legal information through a polished, intuitive user interface.',
+    },
+    {
+        title: 'AI Agents & LLM Integration',
+        category: 'Applied AI',
+        description:
+            'Integrating LLMs and agentic workflows into real-world applications. Working with tool calling, structured outputs, retrieval pipelines and application-specific context to build systems that go beyond simple chatbot interfaces.',
+    },
+    {
+        title: 'Agentic AI Governance',
+        category: 'Research & Systems Architecture',
+        description:
+            'Researching governance architectures for AI agents interacting with enterprise data. Exploring data freshness and eligibility, policy-based decisions, approval and escalation mechanisms, and auditable interactions.',
+    },
+    {
+        title: 'AI Provenance',
+        category: 'Ongoing Research',
+        description:
+            'Currently working on a research paper investigating whether stylistic and statistical characteristics of generated text can serve as signals of LLM provenance. The research explores output-based detection, paraphrasing robustness and domain shifts.',
+    },
+    {
+        title: 'Product Engineering & UI/UX',
+        category: 'Frontend & Full-stack Development',
+        description:
+            'I enjoy creating high-quality user experiences and carefully crafted interfaces. From visual consistency and responsive layouts to interaction details, my goal is to make complex software feel intuitive, accessible and genuinely enjoyable to use.',
+    },
+];
+
 // Fetch GitHub user data and pinned repositories
 const githubUserName = 'luisoos';
-const { user: githubUser, pinned_repos: repositories } = await getPinnedRepos(githubUserName);
+
+const {
+    user: githubUser,
+    pinned_repos: repositories,
+} = await getPinnedRepos(githubUserName);
+
+// Enrich repository descriptions using the GitHub API
 const repositoriesFixed = await Promise.all(
     repositories.map(async (repo) => {
-        const res = await fetch(`https://api.github.com/repos/${repo.owner}/${repo.repo}`, {
-            headers: {
-                Accept: 'application/vnd.github+json',
-                'X-GitHub-Api-Version': '2022-11-28',
-            },
-        });
-        if (!res.ok) return repo;
-        const data = await res.json();
-        return { ...repo, description: data.description ?? repo.description };
+        try {
+            const response = await fetch(
+                `https://api.github.com/repos/${repo.owner}/${repo.repo}`,
+                {
+                    headers: {
+                        Accept: 'application/vnd.github+json',
+                        'X-GitHub-Api-Version': '2022-11-28',
+                    },
+                },
+            );
+
+            if (!response.ok) return repo;
+
+            const data = await response.json();
+
+            return {
+                ...repo,
+                description: data.description ?? repo.description,
+            };
+        } catch {
+            return repo;
+        }
     }),
 );
 ---
@@ -47,7 +103,10 @@ const repositoriesFixed = await Promise.all(
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
     <div class='min-h-screen'>
         <Navbar />
-        <div class='my-16 mx-auto max-w-3xl px-5'>
+
+        <main class='my-16 mx-auto max-w-3xl px-5'>
+
+            <!-- Introduction -->
             <div class='w-full mb-4 flex items-start justify-between'>
                 <div>
                     <h1 class='text-3xl md:text-4xl pt-2 pb-1 font-bold'>
@@ -56,65 +115,125 @@ const repositoriesFixed = await Promise.all(
                                 <img
                                     src={githubUser.avatar_url}
                                     alt=''
-                                    class='inline w-8 h-8 mb-1 rounded-4xl mr-2 sm:ml-4'
+                                    class='inline w-8 h-8 mb-1 rounded-full mr-2 sm:ml-4'
                                 />
                             )
                         }Luis.
                     </h1>
+
                     <p class='opacity-80'>
-                        <span>Fullstack Software Engineer & University student based
-                        in</span> <img
+                        Software Developer & Business Informatics Student based
+                        in
+                        <img
                             src='https://animated-country-flags.malith.dev/webp/DE.webp'
                             alt='🇩🇪'
                             class='inline w-6 h-6 ml-1'
                         />
                     </p>
+
                     <a
                         href={`https://github.com/${githubUserName}`}
-                        class='flex ml-0.5 opacity-40 hover:opacity-80 transition-opacity duration-500'>
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        class='flex ml-0.5 opacity-40 hover:opacity-80 transition-opacity duration-500'
+                    >
                         <ReactIcon
                             name='github'
                             size={16}
                             className='my-auto mr-2'
-                        /> @{githubUserName}
+                        />
+                        @{githubUserName}
                     </a>
                 </div>
+
                 <div class='my-auto ml-auto'>
                     <ThemeToggle />
                 </div>
             </div>
+
+            <!-- About -->
             <h2 class='text-2xl font-semibold mt-16'>
-                Building secure & high-quality software
+                Building intelligent software with thoughtful UX
             </h2>
+
             <p class='opacity-80'>
-                Fullstack developer with
+                I'm a software developer interested in the intersection of
+                full-stack engineering, applied AI and product development.
+                I enjoy building applications end to end, from backend
+                architecture and data-intensive systems to
                 <Highlighter client:load action='underline' color='#fce46c'>
-                    5+ years crafting intuitive user experiences
-                </Highlighter>
-                with a strong focus on privacy and performance. Check out my latest
-                blog posts — reflecting my personal opinions on new technology or
-                serving as informational pieces — and explore my pinned repositories
-                below.
+                    high-quality user interfaces and intuitive user experiences
+                </Highlighter>.
+                I've integrated AI into applications using retrieval-augmented
+                generation, LLMs and agentic workflows. I care about building
+                software that is not only technically sound, but also reliable,
+                useful and genuinely enjoyable to use.
             </p>
 
-            <h2 class='text-xl font-semibold mb-2 mt-12'>Recent Blog Posts</h2>
-            <ul class='opacity-80 list-disc pl-5'>
+            <!-- Selected Work -->
+            <h2 class='text-xl font-semibold mb-2 mt-12'>
+                Selected Work & Research
+            </h2>
+
+            <p class='opacity-80 mb-4'>
+                A selection of areas I've been exploring, researching and
+                building in. Not everything I work on is publicly available
+                or represented on GitHub.
+            </p>
+
+            <div class='grid grid-cols-1 sm:grid-cols-2 gap-3'>
                 {
-                    latestBlogPosts.map((post) => (
-                        <li class='mb-1'>
-                            <a href={post.url} class='text-blue-600'>
-                                {post.title}
-                                <span class='pl-2 opacity-40 no-underline'>
-                                    <FormattedDate date={post.date} />
-                                </span>
-                            </a>
-                        </li>
+                    selectedWork.map((project) => (
+                        <article class='rounded-xl border border-current/10 p-4'>
+                            <p class='text-xs uppercase tracking-wide opacity-40 mb-2'>
+                                {project.category}
+                            </p>
+
+                            <h3 class='font-semibold mb-2'>
+                                {project.title}
+                            </h3>
+
+                            <p class='text-sm opacity-70 leading-relaxed'>
+                                {project.description}
+                            </p>
+                        </article>
                     ))
                 }
-            </ul>
+            </div>
+
+            <!-- Blog -->
+            <h2 class='text-xl font-semibold mb-2 mt-12'>
+                Recent Blog Posts
+            </h2>
+
+            {
+                latestBlogPosts.length > 0 ? (
+                    <ul class='opacity-80 list-disc pl-5'>
+                        {latestBlogPosts.map((post) => (
+                            <li class='mb-1'>
+                                <a
+                                    href={post.url}
+                                    class='text-blue-600 hover:underline'
+                                >
+                                    {post.title}
+                                    <span class='pl-2 opacity-40 no-underline'>
+                                        <FormattedDate date={post.date} />
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                ) : (
+                    <p class='opacity-50 text-sm'>
+                        No posts published yet.
+                    </p>
+                )
+            }
+
             <a
                 href='/blog'
-                class='mt-2 group inline-flex items-center gap-1 opacity-40 hover:opacity-100 transition-opacity'>
+                class='mt-2 group inline-flex items-center gap-1 opacity-40 hover:opacity-100 transition-opacity'
+            >
                 <span>View all blog posts</span>
                 <svg
                     xmlns='http://www.w3.org/2000/svg'
@@ -126,39 +245,57 @@ const repositoriesFixed = await Promise.all(
                     stroke-width='2'
                     stroke-linecap='round'
                     stroke-linejoin='round'
-                    class='transition-transform duration-200 group-hover:translate-x-1'>
+                    class='transition-transform duration-200 group-hover:translate-x-1'
+                >
                     <path d='M5 12h14'></path>
                     <path d='m12 5 7 7-7 7'></path>
                 </svg>
             </a>
 
-            <h2 class='text-xl font-semibold mb-4 mt-18'>
-                Pinned Repositories
+            <!-- Public GitHub Repositories -->
+            <h2 class='text-xl font-semibold mb-2 mt-18'>
+                Public GitHub Repositories
             </h2>
+
+            <p class='opacity-60 text-sm mb-4'>
+                A small selection of my public code. These repositories
+                represent only part of my development work.
+            </p>
+
             <div
-                class='repositories w-full grid grid-cols-1 sm:grid-cols-2 grid-rows-2 md:grid-rows-1 mb-12 gap-4'>
-                <Repositories repositories={repositoriesFixed.map((apiRepo) => ({
-                    ...apiRepo,
-                    author: apiRepo.owner,
-                    name:   apiRepo.repo,
-                    link:          apiRepo.link || "", 
-                    description:   apiRepo.description || "Keine Beschreibung",
-                    language:      apiRepo.language || "N/A",
-                    languageColor: apiRepo.languageColor || "#ccc",
-                    stars:         apiRepo.stars ?? 0,
-                    forks:         apiRepo.forks ?? 0,
-                }))} />
+                class='repositories w-full grid grid-cols-1 sm:grid-cols-2 grid-rows-2 md:grid-rows-1 mb-12 gap-4'
+            >
+                <Repositories
+                    repositories={repositoriesFixed.map((apiRepo) => ({
+                        ...apiRepo,
+                        author: apiRepo.owner,
+                        name: apiRepo.repo,
+                        link: apiRepo.link || '',
+                        description:
+                            apiRepo.description || 'No description available',
+                        language: apiRepo.language || 'N/A',
+                        languageColor: apiRepo.languageColor || '#ccc',
+                        stars: apiRepo.stars ?? 0,
+                        forks: apiRepo.forks ?? 0,
+                    }))}
+                />
             </div>
 
-            <h2 class='text-xl font-semibold mt-18'>Tech Stack</h2>
+            <!-- Tech Stack -->
+            <h2 class='text-xl font-semibold mt-18'>
+                Tech Stack & AI Engineering
+            </h2>
+
             <p class='opacity-80'>
-                Tools & Technologies I am proficient in. Hover over any icon to
-                discover projects where I've applied these skills.
+                Technologies, frameworks and concepts I use across full-stack
+                development, database architecture and applied AI. Hover over
+                any icon to learn more.
             </p>
-            <div
-                class='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-2'>
+
+            <div class='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-2'>
                 <TechStack client:load />
             </div>
-        </div>
+
+        </main>
     </div>
 </Layout>
