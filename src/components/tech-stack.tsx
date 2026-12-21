@@ -1,302 +1,316 @@
 
 import React from 'react';
-import { type TechStack } from '../types/techStack';
-import { ReactIcon } from './ui/icon';
 import HoverCard from './ui/hover-card';
 
-// Generic icons for concepts without a dedicated technology logo
-const databaseSvg = `
-    <ellipse cx="12" cy="5" rx="8" ry="3"/>
-    <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
-    <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
-`;
+type ConceptIcon = 'rag' | 'agents' | 'embeddings' | 'llm';
 
-const agentSvg = `
-    <circle cx="12" cy="5" r="3"/>
-    <circle cx="5" cy="19" r="3"/>
-    <circle cx="19" cy="19" r="3"/>
-    <path d="M12 8v4"/>
-    <path d="m9.5 14-2.5 2"/>
-    <path d="m14.5 14 2.5 2"/>
-`;
+type Technology = {
+    name: string;
+    description: string;
+    slug?: string;
+    concept?: ConceptIcon;
+};
 
-const vectorSvg = `
-    <circle cx="10" cy="10" r="6"/>
-    <path d="m14.5 14.5 5 5"/>
-    <path d="M10 7v6"/>
-    <path d="M7 10h6"/>
-`;
+type TechGroup = {
+    title: string;
+    technologies: Technology[];
+};
 
-const aiSvg = `
-    <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/>
-    <path d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14Z"/>
-`;
-
-// Selected technologies and concepts
-const techStack: TechStack[] = [
+const techGroups: TechGroup[] = [
     {
-        name: 'TypeScript',
-        icon: 'typescript',
-        description:
-            'My primary language for full-stack application development, APIs and type-safe application architectures.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'sales' },
-            { author: 'luisoos', name: 'learnlab' },
-            { author: 'luisoos', name: 'better-github-api' },
-            { author: 'luisoos', name: 'lib' },
-            { author: 'luisoos', name: 'food-tracker' },
-            { author: 'luisoos', name: 'untis-ical' },
-            { author: 'luisoos', name: 'github-pinned-repo-sdk' },
+        title: 'AI Engineering',
+        technologies: [
+            {
+                name: 'RAG',
+                concept: 'rag',
+                description:
+                    'Retrieval-Augmented Generation: connecting LLMs to external knowledge sources through retrieval pipelines and contextual grounding.',
+            },
+            {
+                name: 'AI Agents',
+                concept: 'agents',
+                description:
+                    'Agentic workflows, tool calling, structured interactions and connecting LLMs to application functionality.',
+            },
+            {
+                name: 'Embeddings & Vector Search',
+                concept: 'embeddings',
+                description:
+                    'Embedding models, vector representations, semantic similarity and retrieval pipelines.',
+            },
+            {
+                name: 'LLM APIs',
+                concept: 'llm',
+                description:
+                    'LLM integration, structured outputs, tool calling, prompt engineering and provider-independent API architectures.',
+            },
+            {
+                name: 'OpenAI',
+                slug: 'openai',
+                description:
+                    'Integrating language models and embedding capabilities through API-based workflows.',
+            },
+            {
+                name: 'Google Gemini',
+                slug: 'googlegemini',
+                description:
+                    'Working with Gemini models for reasoning, structured generation and AI-powered applications.',
+            },
         ],
     },
     {
-        name: 'React',
-        icon: 'react',
-        description:
-            'Component-based frontend development with reusable UI architecture and interactive experiences.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'sales' },
-            { author: 'luisoos', name: 'lib' },
-            { author: 'luisoos', name: 'food-tracker' },
+        title: 'Frontend & UI',
+        technologies: [
+            {
+                name: 'TypeScript',
+                slug: 'typescript',
+                description:
+                    'Type-safe application development across frontend and backend.',
+            },
+            {
+                name: 'React',
+                slug: 'react',
+                description:
+                    'Component-based UI development and interactive user experiences.',
+            },
+            {
+                name: 'Next.js',
+                slug: 'nextdotjs',
+                description:
+                    'Full-stack React applications, server-side rendering and modern web architecture.',
+            },
+            {
+                name: 'Astro',
+                slug: 'astro',
+                description:
+                    'Content-focused websites and performant frontend experiences.',
+            },
+            {
+                name: 'Tailwind CSS',
+                slug: 'tailwindcss',
+                description:
+                    'Utility-first styling, responsive layouts and consistent design systems.',
+            },
+            {
+                name: 'shadcn/ui',
+                slug: 'shadcnui',
+                description:
+                    'Customizable UI components for polished, consistent and accessible application interfaces.',
+            },
         ],
     },
     {
-        name: 'Next.js',
-        icon: 'nextdotjs',
-        description:
-            'Full-stack React applications, server-side rendering, API routes and modern application architecture.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'sales' },
-            { author: 'luisoos', name: 'lib' },
-            { author: 'luisoos', name: 'food-tracker' },
+        title: 'Backend & Data',
+        technologies: [
+            {
+                name: 'Node.js',
+                slug: 'nodedotjs',
+                description:
+                    'Server-side JavaScript, backend services and API development.',
+            },
+            {
+                name: 'PostgreSQL',
+                slug: 'postgresql',
+                description:
+                    'Relational database design, SQL, data modeling and persistence.',
+            },
+            {
+                name: 'Prisma',
+                slug: 'prisma',
+                description:
+                    'Type-safe database access, schema modeling and migrations.',
+            },
+            {
+                name: 'Neon',
+                slug: 'neon',
+                description:
+                    'Serverless PostgreSQL infrastructure for modern applications.',
+            },
+            {
+                name: 'pgvector',
+                slug: 'postgresql',
+                description:
+                    'Vector storage and similarity search within PostgreSQL, particularly useful for semantic retrieval and RAG.',
+            },
+            {
+                name: 'Supabase',
+                slug: 'supabase',
+                description:
+                    'PostgreSQL-based backend infrastructure, authentication and application data management.',
+            },
+            {
+                name: 'MongoDB',
+                slug: 'mongodb',
+                description:
+                    'Document-oriented databases and flexible data modeling.',
+            },
         ],
     },
     {
-        name: 'Astro',
-        icon: 'astro',
-        description:
-            'Content-focused websites and performant frontend experiences.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'astro-template' },
-            { author: 'luisoos', name: 'blog' },
+        title: 'Tools & Research',
+        technologies: [
+            {
+                name: 'R',
+                slug: 'r',
+                description:
+                    'Statistical computing, quantitative analysis and research-oriented data analysis.',
+            },
+            {
+                name: 'Docker',
+                slug: 'docker',
+                description:
+                    'Containerization and reproducible development environments.',
+            },
+            {
+                name: 'Vercel',
+                slug: 'vercel',
+                description:
+                    'Deployment and hosting of modern frontend and full-stack applications.',
+            },
+            {
+                name: 'Railway',
+                slug: 'railway',
+                description:
+                    'Application and backend infrastructure deployment.',
+            },
+            {
+                name: 'Git',
+                slug: 'git',
+                description:
+                    'Version control, branching and collaborative development workflows.',
+            },
         ],
-    },
-    {
-        name: 'Tailwind CSS',
-        icon: 'tailwindcss',
-        description:
-            'Utility-first styling, responsive layouts and consistent design systems.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'sales' },
-            { author: 'luisoos', name: 'learnlab' },
-            { author: 'luisoos', name: 'lib' },
-            { author: 'luisoos', name: 'food-tracker' },
-        ],
-    },
-    {
-        name: 'shadcn/ui',
-        icon: 'shadcnui',
-        description:
-            'Customizable UI components for building polished, consistent and accessible application interfaces.',
-        relatedProjects: false,
-    },
-    {
-        name: 'PostgreSQL',
-        icon: 'postgresql',
-        description:
-            'Relational database design, SQL queries, data modeling and application persistence.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'sales' },
-            { author: 'luisoos', name: 'lib' },
-        ],
-    },
-    {
-        name: 'Prisma',
-        icon: 'prisma',
-        description:
-            'Type-safe database access, schema modeling, migrations and ORM-based application development.',
-        relatedProjects: false,
-    },
-    {
-        name: 'Neon',
-        icon: 'neon',
-        description:
-            'Serverless PostgreSQL infrastructure for modern full-stack applications.',
-        relatedProjects: false,
-    },
-    {
-        name: 'pgvector',
-        icon: 'postgresql',
-        description:
-            'Vector storage and similarity search directly inside PostgreSQL, particularly useful for RAG and semantic retrieval.',
-        relatedProjects: false,
-    },
-    {
-        name: 'Supabase',
-        icon: 'supabase',
-        description:
-            'PostgreSQL-based backend infrastructure, authentication and application data management.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'sales' },
-            { author: 'luisoos', name: 'lib' },
-        ],
-    },
-    {
-        name: 'MongoDB',
-        icon: 'mongodb',
-        description:
-            'Document-oriented databases and flexible data modeling.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'learnlab' },
-        ],
-    },
-    {
-        name: 'RAG',
-        icon: databaseSvg,
-        iconViewBox: '0 0 24 24',
-        iconFill: 'none',
-        description:
-            'Retrieval-Augmented Generation: combining semantic retrieval, external knowledge sources and LLMs to produce context-aware, source-grounded responses.',
-        relatedProjects: false,
-    },
-    {
-        name: 'AI Agents',
-        icon: agentSvg,
-        iconViewBox: '0 0 24 24',
-        iconFill: 'none',
-        description:
-            'Agentic workflows, tool calling, structured interactions and connecting LLMs to application functionality and external context.',
-        relatedProjects: false,
-    },
-    {
-        name: 'Embeddings & Vector Search',
-        icon: vectorSvg,
-        iconViewBox: '0 0 24 24',
-        iconFill: 'none',
-        description:
-            'Embedding models, semantic similarity, vector representations and retrieval pipelines for knowledge-intensive applications.',
-        relatedProjects: false,
-    },
-    {
-        name: 'LLM APIs',
-        icon: aiSvg,
-        iconViewBox: '0 0 24 24',
-        iconFill: 'none',
-        description:
-            'Integrating models through APIs, including OpenAI and Google Gemini. Working with structured outputs, tool calling and provider-independent integration patterns.',
-        relatedProjects: false,
-    },
-    {
-        name: 'R',
-        icon: 'r-project',
-        description:
-            'Statistical computing, data analysis and quantitative methods.',
-        relatedProjects: false,
-    },
-    {
-        name: 'Node.js',
-        icon: 'nodedotjs',
-        description:
-            'JavaScript runtime for backend services, APIs and server-side application logic.',
-        relatedProjects: [
-            { author: 'luisoos', name: 'learnlab' },
-            { author: 'luisoos', name: 'untis-ical' },
-            { author: 'luisoos', name: 'better-github-api' },
-            { author: 'luisoos', name: 'github-pinned-repo-sdk' },
-        ],
-    },
-    {
-        name: 'Docker',
-        icon: 'docker',
-        description:
-            'Containerization and reproducible development environments.',
-        relatedProjects: false,
-    },
-    {
-        name: 'Vercel',
-        icon: 'vercel',
-        description:
-            'Deployment and hosting of modern frontend and full-stack applications.',
-        relatedProjects: false,
-    },
-    {
-        name: 'Git',
-        icon: 'git',
-        description:
-            'Version control, branching workflows and collaborative software development.',
-        relatedProjects: false,
     },
 ];
 
-export default function TechStack() {
-    return techStack.map((tech) => (
+// Custom SVG symbols for concepts without an official brand logo
+function ConceptIcon({ type }: { type: ConceptIcon }) {
+    return (
+        <svg
+            xmlns='http://www.w3.org/2000/svg'
+            width='22'
+            height='22'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            strokeWidth='1.7'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+            aria-hidden='true'
+        >
+            {type === 'rag' && (
+                <>
+                    <path d='M5 3.5h9l5 5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z' />
+                    <path d='M14 3.5V9h5' />
+                    <path d='M8 13h8M8 17h6' />
+                    <path d='m17 14 2 2 2-2' />
+                </>
+            )}
+
+            {type === 'agents' && (
+                <>
+                    <rect x='6' y='7' width='12' height='11' rx='3' />
+                    <path d='M9 12h.01M15 12h.01' />
+                    <path d='M10 15h4M12 4v3' />
+                    <path d='M3 10v5M21 10v5M9 21h6' />
+                    <path d='M3 12h3M18 12h3M12 18v3' />
+                </>
+            )}
+
+            {type === 'embeddings' && (
+                <>
+                    <path d='M3 19 9 5l6 9 6-7' />
+                    <path d='M3 19h18' />
+                    <circle cx='3' cy='19' r='1.5' />
+                    <circle cx='9' cy='5' r='1.5' />
+                    <circle cx='15' cy='14' r='1.5' />
+                    <circle cx='21' cy='7' r='1.5' />
+                </>
+            )}
+
+            {type === 'llm' && (
+                <>
+                    <path d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.6a2.5 2.5 0 0 1-1-1.9Z' />
+                    <path d='m10 8 2-2 2 2M12 6v6M9 12h6' />
+                </>
+            )}
+        </svg>
+    );
+}
+
+// Logo component with graceful fallback
+function TechLogo({ tech }: { tech: Technology }) {
+    const [failed, setFailed] = React.useState(false);
+
+    if (tech.concept) {
+        return (
+            <span className='flex h-6 w-6 shrink-0 items-center justify-center'>
+                <ConceptIcon type={tech.concept} />
+            </span>
+        );
+    }
+
+    if (failed || !tech.slug) {
+        return (
+            <span className='flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/15 text-xs font-semibold opacity-70'>
+                {tech.name.slice(0, 2).toUpperCase()}
+            </span>
+        );
+    }
+
+    return (
+        <img
+            src={`https://cdn.simpleicons.org/${tech.slug}/64748B`}
+            alt=''
+            aria-hidden='true'
+            loading='lazy'
+            decoding='async'
+            onError={() => setFailed(true)}
+            className='h-6 w-6 shrink-0 object-contain opacity-90 dark:brightness-0 dark:invert'
+        />
+    );
+}
+
+function TechItem({ tech }: { tech: Technology }) {
+    return (
         <HoverCard
-            key={tech.name}
-            className='mx-2'
+            className='mx-0'
             trigger={
-                <div className='flex items-center'>
-                    <ReactIcon
-                        name={tech.icon}
-                        iconViewBox={tech.iconViewBox}
-                        color={tech.iconFill}
-                        size={16}
-                        className='mr-1 mt-1 shrink-0'
-                    />
-                    <p className='font-semibold'>{tech.name}</p>
+                <div className='inline-flex items-center gap-2 min-h-8 cursor-default'>
+                    <TechLogo tech={tech} />
+                    <span className='text-sm font-semibold'>
+                        {tech.name}
+                    </span>
                 </div>
             }
             content={
-                <div className='max-w-64'>
-                    {tech.description && (
-                        <p className='text-sm opacity-80 mb-2'>
-                            {tech.description}
-                        </p>
-                    )}
-
-                    {tech.relatedProjects &&
-                        tech.relatedProjects.length > 0 && (
-                            <div>
-                                <p className='text-xs font-semibold opacity-50 mb-1'>
-                                    Public examples
-                                </p>
-
-                                {tech.relatedProjects.map((project) => (
-                                    <a
-                                        key={`${project.author}/${project.name}`}
-                                        href={`https://github.com/${project.author}/${project.name}`}
-                                        target='_blank'
-                                        rel='noopener noreferrer'
-                                        className='flex text-sm hover:underline opacity-80 hover:opacity-100 transition-opacity py-0.5'
-                                    >
-                                        <svg
-                                            xmlns='http://www.w3.org/2000/svg'
-                                            width='12'
-                                            height='12'
-                                            viewBox='0 0 24 24'
-                                            fill='none'
-                                            stroke='currentColor'
-                                            strokeWidth='3'
-                                            strokeLinecap='round'
-                                            strokeLinejoin='round'
-                                            className='my-auto'
-                                        >
-                                            <path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71' />
-                                            <path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71' />
-                                        </svg>
-
-                                        <ReactIcon
-                                            name='github'
-                                            size={12}
-                                            className='my-auto ml-0.5 mr-1'
-                                        />
-
-                                        {project.author}/{project.name}
-                                    </a>
-                                ))}
-                            </div>
-                        )}
-                </div>
+                <p className='max-w-64 text-sm leading-relaxed opacity-80'>
+                    {tech.description}
+                </p>
             }
         />
-    ));
+    );
+}
+
+export default function TechStack() {
+    return (
+        <div className='space-y-6'>
+            {techGroups.map((group) => (
+                <section key={group.title}>
+                    <h3 className='text-xs font-semibold uppercase tracking-wider opacity-45 mb-3'>
+                        {group.title}
+                    </h3>
+
+                    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-3'>
+                        {group.technologies.map((tech) => (
+                            <TechItem
+                                key={tech.name}
+                                tech={tech}
+                            />
+                        ))}
+                    </div>
+                </section>
+            ))}
+        </div>
+    );
 }
