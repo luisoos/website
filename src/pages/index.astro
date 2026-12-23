@@ -15,6 +15,7 @@ import Navbar from '../components/Navbar';
 const blogPosts = await getCollection('blog');
 
 const latestBlogPosts = blogPosts
+    .filter((post) => !post.data.hidden)
     .sort(
         (a, b) =>
             new Date(b.data.pubDate).getTime() -

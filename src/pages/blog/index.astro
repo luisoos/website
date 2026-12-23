@@ -21,9 +21,11 @@ function toMonthName(monthNumber: number): string {
     return date.toLocaleString('en-US', { month: 'long' });
 }
 
-let posts = (await getCollection('blog')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+let posts = (await getCollection('blog'))
+    .filter((post) => !post.data.hidden)
+    .sort(
+        (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+    );
 
 // Add year, month, day metadata to each post
 const postsWithMetadata: PostWithMetadata[] = posts.map((post) => {

@@ -1,0 +1,36 @@
+﻿---
+title: "Animating Process Mining"
+description: "Interactive UI & AI experiments visualizing process mining through event data."
+pubDate: 2026-12-23
+hidden: true
+---
+
+import { ProcessScienceBridge } from "../../components/process-mining/ProcessScienceBridge";
+import { InteractiveEventLog } from "../../components/process-mining/InteractiveEventLog";
+import { ProcessGraphExplorer } from "../../components/process-mining/ProcessGraphExplorer";
+
+> UI & AI Experiments
+
+These visuals are made to be explored, not studied like a guide. Switch perspectives, follow a case, and see how a few clicks change what the data brings into focus.
+
+### The bridge
+
+Start with the map: hover over or tap a petal to reveal what that discipline brings to the picture. Switch between the data science loop and the bridge view to explore the connections from different angles.
+
+<ProcessScienceBridge client:visible />
+
+### From events to cases
+
+Here you can poke around in a small event log and see it in two ways: as a table and as reconstructed case traces. Filter to an order, hide its case ID, or turn on the demo attributes and watch how the view responds.
+
+<InteractiveEventLog client:visible />
+
+### From cases to a process model
+
+Now play with a process map built from a larger, aggregated demo dataset — not just the 15 sample events above. Select a variant to trace its route, use the slider to hide less frequent paths, or press **Build model** to watch the variants appear one by one. The view buttons let you switch between discovery, performance, and conformance.
+
+<ProcessGraphExplorer client:visible />
+
+---
+
+*Concept and example data inspired by Wil van der Aalst (2016, Process Mining: Data Science in Action) and Peters & Nauroth (2019, Process-Mining in der Praxis [Process Mining in Practice]). The visualizations and demo data were rebuilt in code for this article; performance timings in the explorer are illustrative demo values.*

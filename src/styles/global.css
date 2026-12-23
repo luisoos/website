@@ -208,6 +208,14 @@ body * {
     width: 640px;
 }
 
+.process-mining-wide {
+    position: relative;
+    left: 50%;
+    width: min(1200px, calc(100vw - 2rem));
+    max-width: none;
+    transform: translateX(-50%);
+}
+
 @media screen and (max-width: 701px) {
     .main-div {
         width: 90%;
